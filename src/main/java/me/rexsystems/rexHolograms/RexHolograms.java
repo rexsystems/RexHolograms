@@ -7,9 +7,12 @@ import me.rexsystems.rexHolograms.hologram.HologramManager;
 import me.rexsystems.rexHolograms.listener.CleanupListener;
 import me.rexsystems.rexHolograms.util.Keys;
 import org.bukkit.command.PluginCommand;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class RexHolograms extends JavaPlugin {
+
+    private static final int BSTATS_PLUGIN_ID = 36003;
 
     private ConfigManager configManager;
     private HologramManager holograms;
@@ -32,6 +35,7 @@ public final class RexHolograms extends JavaPlugin {
         }
 
         holograms.start();
+        new Metrics(this, BSTATS_PLUGIN_ID);
         getLogger().info("RexHolograms enabled with " + count + " hologram(s).");
     }
 
