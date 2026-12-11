@@ -1,0 +1,124 @@
+config-version: 1
+
+settings:
+  # How often holograms are processed, in ticks. Animations and spinning items move at this rate.
+  animation-tick: 2
+  # How often RexHolograms looks for players near each hologram, in ticks.
+  viewer-check-ticks: 10
+  # How many blocks above your feet /holo create places the top line.
+  create-height: 2.0
+  # The first line of a new hologram when /holo create gets no text. {name} is the hologram name.
+  default-line: "<white>Hologram <gray>{name}"
+  # Ticks for one full cycle of the {wave} value used in gradient phases.
+  wave-cycle-ticks: 40
+  # Lines per hologram.
+  max-lines: 64
+
+# Values a new hologram starts with. Change one hologram with /holo set.
+defaults:
+  view-distance: 48
+  # Ticks between PlaceholderAPI updates for holograms that show placeholders.
+  update-interval: 20
+  # CENTER, FIXED, VERTICAL or HORIZONTAL
+  billboard: CENTER
+  # default, none, #RRGGBB or #AARRGGBB
+  background: default
+  shadow: false
+  see-through: false
+  # LEFT, CENTER or RIGHT
+  alignment: CENTER
+  scale: 1.0
+  # Height of one text row, before scale.
+  line-spacing: 0.3
+  line-width: 200
+
+lines:
+  item-scale: 0.6
+  block-scale: 0.45
+  # Degrees per tick for item and block lines that have the spin option.
+  spin-speed: 4.0
+
+# Use one in a line with {anim:<id>}. Frames can use MiniMessage and placeholders.
+animations:
+  dots:
+    interval: 10
+    frames:
+      - ""
+      - "."
+      - ".."
+      - "..."
+  blink:
+    interval: 20
+    frames:
+      - "<green>●"
+      - "<dark_green>●"
+  rainbow:
+    interval: 4
+    frames:
+      - "<red>"
+      - "<gold>"
+      - "<yellow>"
+      - "<green>"
+      - "<aqua>"
+      - "<blue>"
+      - "<light_purple>"
+
+messages:
+  prefix: "<gray>[<gradient:#7f5af0:#2cb1bc>Holo</gradient>]</gray> "
+  help-header: "<prefix><white>RexHolograms"
+  help:
+    - "<gray>/holo create <name> [text] <dark_gray>- <gray>new hologram above you"
+    - "<gray>/holo delete <name> <dark_gray>- <gray>remove a hologram"
+    - "<gray>/holo list [page] <dark_gray>- <gray>all holograms"
+    - "<gray>/holo near [radius] <dark_gray>- <gray>holograms around you"
+    - "<gray>/holo info <name> <dark_gray>- <gray>lines and options"
+    - "<gray>/holo addline <name> <text> <dark_gray>- <gray>add a line"
+    - "<gray>/holo setline <name> <line> <text> <dark_gray>- <gray>replace a line"
+    - "<gray>/holo insertline <name> <line> <text> <dark_gray>- <gray>insert before a line"
+    - "<gray>/holo removeline <name> <line> <dark_gray>- <gray>remove a line"
+    - "<gray>/holo additem <name> <material|hand> [options] <dark_gray>- <gray>item line"
+    - "<gray>/holo addblock <name> <material> [options] <dark_gray>- <gray>block line"
+    - "<gray>/holo movehere <name> <dark_gray>- <gray>move it to you"
+    - "<gray>/holo move <name> <x> <y> <z> [world] <dark_gray>- <gray>move to coordinates"
+    - "<gray>/holo nudge <name> <x> <y> <z> <dark_gray>- <gray>shift by an offset"
+    - "<gray>/holo set <name> <option> <value> <dark_gray>- <gray>change an option"
+    - "<gray>/holo clone <name> <new> <dark_gray>- <gray>copy a hologram to you"
+    - "<gray>/holo rename <name> <new> <dark_gray>- <gray>rename"
+    - "<gray>/holo tp <name> <dark_gray>- <gray>teleport to it"
+    - "<gray>/holo reload <dark_gray>- <gray>reload config and holograms"
+  no-permission: "<prefix><red>You can't do that."
+  players-only: "<prefix><red>Only a player can do that."
+  reload: "<prefix><green>Reloaded. <white>{count} <green>holograms loaded."
+  unknown-hologram: "<prefix><red>No hologram called <white>{name}<red>."
+  name-taken: "<prefix><red>A hologram called <white>{name} <red>already exists."
+  invalid-name: "<prefix><red>Names use letters, numbers, <white>_ <red>and <white>- <red>, up to 32 characters."
+  invalid-line: "<prefix><red>Line <white>{line} <red>doesn't exist. This hologram has <white>{count} <red>lines."
+  invalid-number: "<prefix><red><white>{value} <red>isn't a valid number."
+  invalid-material: "<prefix><red><white>{value} <red>isn't a valid {type}."
+  invalid-world: "<prefix><red>No world called <white>{world}<red>."
+  empty-hand: "<prefix><red>Hold an item first."
+  too-many-lines: "<prefix><red>A hologram can have up to <white>{max} <red>lines."
+  last-line: "<prefix><red>That's the only line. Delete the hologram instead."
+  usage: "<prefix><gray>Usage: <white>{usage}"
+  created: "<prefix><green>Created <white>{name}<green>."
+  deleted: "<prefix><green>Deleted <white>{name}<green>."
+  line-added: "<prefix><green>Added line <white>{line} <green>to <white>{name}<green>."
+  line-set: "<prefix><green>Changed line <white>{line} <green>of <white>{name}<green>."
+  line-inserted: "<prefix><green>Inserted line <white>{line} <green>in <white>{name}<green>."
+  line-removed: "<prefix><green>Removed line <white>{line} <green>from <white>{name}<green>."
+  moved: "<prefix><green>Moved <white>{name} <green>to <white>{location}<green>."
+  cloned: "<prefix><green>Copied <white>{name} <green>to <white>{target}<green>."
+  renamed: "<prefix><green>Renamed <white>{name} <green>to <white>{target}<green>."
+  teleported: "<prefix><green>Teleported to <white>{name}<green>."
+  option-set: "<prefix><green>Set <white>{option} <green>of <white>{name} <green>to <white>{value}<green>."
+  invalid-option: "<prefix><red>Unknown option. Use one of: <white>{options}"
+  invalid-value: "<prefix><red><white>{value} <red>doesn't work for <white>{option}<red>. {hint}"
+  list-header: "<prefix><white>Holograms <gray>({count}) <dark_gray>page {page}/{pages}"
+  list-entry: "<dark_gray>- <click:run_command:'/holo info {name}'><hover:show_text:'<gray>Show details'><white>{name}</hover></click> <gray>{location} <dark_gray>({lines} lines)"
+  list-empty: "<prefix><gray>No holograms yet. Make one with <white>/holo create <name><gray>."
+  near-header: "<prefix><white>Holograms within {radius} blocks <gray>({count})"
+  near-entry: "<dark_gray>- <click:run_command:'/holo tp {name}'><hover:show_text:'<gray>Teleport'><white>{name}</hover></click> <gray>{distance} blocks"
+  near-empty: "<prefix><gray>No holograms within {radius} blocks."
+  info-header: "<prefix><white>{name} <gray>{location}"
+  info-options: "<gray>View distance <white>{view-distance}<gray>, update <white>{update-interval}t<gray>, billboard <white>{billboard}<gray>, scale <white>{scale}<gray>, permission <white>{permission}"
+  info-line: "<dark_gray>{line}. <reset>{text}"

@@ -1,0 +1,37 @@
+name: RexHolograms
+version: '${project.version}'
+main: me.rexsystems.rexHolograms.RexHolograms
+api-version: '1.21'
+folia-supported: true
+authors: [RexSystems]
+description: Text, item and block holograms built on display entities
+website: https://rexsystems.me
+softdepend: [PlaceholderAPI]
+
+commands:
+  rexholograms:
+    description: Create and edit holograms
+    aliases: [holo, hologram, holograms, rholo]
+    usage: /rexholograms help
+
+permissions:
+  rexholograms.admin:
+    description: Every RexHolograms command
+    default: op
+    children:
+      rexholograms.edit: true
+      rexholograms.list: true
+      rexholograms.teleport: true
+      rexholograms.reload: true
+  rexholograms.edit:
+    description: Create, edit, move and delete holograms
+    default: op
+  rexholograms.list:
+    description: List holograms and show their details
+    default: op
+  rexholograms.teleport:
+    description: Teleport to a hologram
+    default: op
+  rexholograms.reload:
+    description: Reload the config and holograms.yml
+    default: op
