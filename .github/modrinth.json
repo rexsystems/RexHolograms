@@ -1,0 +1,10 @@
+{
+  "title": "RexHolograms",
+  "slug": "rexholograms",
+  "summary": "Holograms for Paper, Purpur and Folia built on display entities. MiniMessage text, per-player PlaceholderAPI values, animations and spinning items.",
+  "categories": [
+    "decoration",
+    "utility"
+  ],
+  "min_game_version": "1.21"
+}
