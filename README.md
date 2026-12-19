@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexHolograms logo" width="128">
+</p>
+
 # RexHolograms
 
 Holograms for Paper, Purpur, and Folia, built on display entities. Text lines use MiniMessage, show PlaceholderAPI values per player, and can animate. Item and block lines can spin. Every hologram is saved in `holograms.yml` and edited in game with `/holo`.
