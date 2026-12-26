@@ -1,0 +1,26 @@
+{
+  "name": "RexHolograms",
+  "repo": "rexsystems/RexHolograms",
+  "description": "Text, item and block holograms built on display entities",
+  "category": "misc",
+  "keywords": [
+    "holograms",
+    "display",
+    "text",
+    "hologram"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
